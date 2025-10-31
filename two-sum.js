@@ -16,19 +16,29 @@ function twoSum(nums, target) {
     // }
 
     // second solution
-    const map = {}
+    // const map = {}
+    // for (let i = 0; i < nums.length; i++) {
+    //     const complement = target - nums[i]
+    //     if (typeof map[complement] === 'number') {
+    //         console.log('hello there')
+    //         return [map[complement], i]
+    //     }
+    //     map[nums[i]] = i
+    // }
+
+    // third solution
+    const map = new Map()
     for (let i = 0; i < nums.length; i++) {
         const complement = target - nums[i]
-        if (typeof map[complement] === 'number') {
-            console.log('hello there')
-            return [map[complement], i]
+        if (map.has(complement)) {
+            return [map.get(complement), i]
         }
-        map[nums[i]] = i
+        map.set(nums[i], i)
     }
 };
 
 // const target = 21;
-const target = 9;
+const target = 22;
 // const nums = [1, -3, 14, 5, 17, 4, 7];
 const nums = [2,7,11,15];
 console.log(twoSum(nums, target));
